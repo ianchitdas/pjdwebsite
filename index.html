@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Partha Jyoti Das — Hydrologist & Climate Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f5f0e8;
+    --aged: #e8dfc8;
+    --river: #3d6b7a;
+    --river-deep: #1e3d47;
+    --river-light: #7ab3c4;
+    --silt: #8b6f5e;
+    --moss: #4a6741;
+    --ochre: #c4843a;
+    --cream: #faf6ee;
+    --fog: #b8b0a0;
+    --accent: #c4843a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139, 111, 94, 0.15);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    padding: 0.8rem 3rem;
+    background: rgba(245, 240, 232, 0.97);
+    box-shadow: 0 2px 20px rgba(26,20,16,0.08);
+  }
+
+  .nav-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--river-deep);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--silt);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--river);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--river); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--river-deep);
+    display: flex;
+    align-items: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 60%, rgba(122, 179, 196, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(196, 132, 58, 0.1) 0%, transparent 50%);
+  }
+
+  /* Flowing water lines background */
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        -5deg,
+        transparent 0px,
+        transparent 28px,
+        rgba(122, 179, 196, 0.04) 28px,
+        rgba(122, 179, 196, 0.04) 29px
+      );
+  }
+
+  .hero-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    mix-blend-mode: luminosity;
+  }
+
+  .photo-placeholder-svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.12;
+  }
+
+  .hero-left-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--river-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--river-light);
+    opacity: 0.6;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--river-light);
+  }
+
+  .hero-tagline {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(245, 240, 232, 0.5);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 5rem 5rem;
+    position: relative;
+  }
+
+  .hero-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: var(--aged);
+    line-height: 0.8;
+    margin-bottom: -1rem;
+    display: block;
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--river-deep);
+    max-width: 420px;
+  }
+
+  .hero-quote-attr {
+    margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silt);
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog);
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+
+  .hero-scroll-hint .arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--fog), transparent);
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* ── CHAPTER DIVIDERS ── */
+  .chapter-marker {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .chapter-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--fog);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  .chapter-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--river-light), transparent);
+    opacity: 0.4;
+  }
+
+  .chapter-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--river);
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section { padding: 7rem 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--river-deep);
+    margin-bottom: 1rem;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--river);
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--silt);
+    max-width: 580px;
+    margin-bottom: 4rem;
+  }
+
+  /* ── STORY / HOME ── */
+  #home {
+    background: var(--cream);
+    padding-top: 0;
+  }
+
+  .story-band {
+    background: var(--river-deep);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-band::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--cream);
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 0 100%);
+  }
+
+  .story-band::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--paper);
+    clip-path: polygon(0 70%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .story-band .container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .story-stat {
+    text-align: right;
+    border-right: 1px solid rgba(122, 179, 196, 0.3);
+    padding-right: 3rem;
+  }
+
+  .story-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--river-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .story-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.4);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  .story-pullquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 5rem;
+  }
+
+  .intro-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-text p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    font-weight: 300;
+    float: left;
+    line-height: 0.75;
+    margin-right: 0.1em;
+    margin-top: 0.1em;
+    color: var(--river);
+  }
+
+  .intro-sidebar {
+    position: sticky;
+    top: 100px;
+  }
+
+  .sidebar-card {
+    background: var(--river-deep);
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--ochre);
+  }
+
+  .sidebar-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--river-light);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .sidebar-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  /* ── CAREER TIMELINE ── */
+  #career {
+    background: var(--paper);
+    position: relative;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--river-light), var(--river), var(--river-deep));
+    opacity: 0.4;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 4rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3rem;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--river-light);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--river);
+    transform: translateX(-4px);
+  }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--river);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--river-deep);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+  }
+
+  .timeline-org {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--silt);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: 560px;
+    opacity: 0.8;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--aged);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: '';
+    position: absolute;
+    right: -200px;
+    top: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61, 107, 122, 0.1) 0%, transparent 70%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--river-deep);
+    overflow: hidden;
+  }
+
+  .about-image-frame::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(122, 179, 196, 0.3);
+    z-index: 2;
+  }
+
+  .about-image-frame::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--river-deep), transparent);
+    z-index: 1;
+  }
+
+  .about-img-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    mix-blend-mode: luminosity;
+  }
+
+  .about-img-caption {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    z-index: 3;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--river-light);
+    text-transform: uppercase;
+  }
+
+  .about-placeholder-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0.3;
+  }
+
+  .about-placeholder-inner svg {
+    width: 80px;
+    height: 80px;
+    fill: var(--river-light);
+  }
+
+  .about-placeholder-inner span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--river-light);
+    text-transform: uppercase;
+  }
+
+  .about-content .section-heading { margin-bottom: 2rem; }
+
+  .about-content p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+    opacity: 0.85;
+  }
+
+  .about-credentials {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .credential-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(139, 111, 94, 0.15);
+  }
+
+  .credential-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--river);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .credential-icon svg { width: 16px; height: 16px; fill: var(--cream); }
+
+  .credential-text strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--river-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .credential-text span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--silt);
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications {
+    background: var(--cream);
+  }
+
+  .pub-filter {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-filter button {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--river);
+    background: transparent;
+    color: var(--river);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .pub-filter button.active,
+  .pub-filter button:hover {
+    background: var(--river);
+    color: var(--cream);
+  }
+
+  .publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(139, 111, 94, 0.12);
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: all 0.3s;
+  }
+
+  .pub-item:hover { background: rgba(61, 107, 122, 0.03); margin: 0 -1.5rem; padding: 2rem 1.5rem; }
+
+  .pub-year-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--river);
+    padding-top: 0.2rem;
+  }
+
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--river-deep);
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  .pub-journal {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--silt);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-authors {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    color: var(--fog);
+  }
+
+  .pub-authors strong {
+    color: var(--river);
+    font-weight: 400;
+  }
+
+  .pub-type-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .pub-type-badge.journal { color: var(--river); }
+  .pub-type-badge.report { color: var(--moss); }
+  .pub-type-badge.book { color: var(--ochre); }
+
+  /* ── ASSOCIATIONS ── */
+  #associations {
+    background: var(--river-deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #associations::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 60px,
+      rgba(122, 179, 196, 0.03) 60px,
+      rgba(122, 179, 196, 0.03) 61px
+    );
+  }
+
+  #associations .section-heading { color: var(--cream); }
+  #associations .section-intro { color: rgba(245, 240, 232, 0.5); }
+
+  .associations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .assoc-card {
+    padding: 2rem;
+    border: 1px solid rgba(122, 179, 196, 0.15);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .assoc-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--river-light);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .assoc-card:hover::before { transform: scaleX(1); }
+  .assoc-card:hover { border-color: rgba(122, 179, 196, 0.35); background: rgba(122, 179, 196, 0.05); }
+
+  .assoc-acronym {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--river-light);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+    opacity: 0.6;
+  }
+
+  .assoc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .assoc-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+
+  /* ── FAMILY ── */
+  #family {
+    background: var(--paper);
+    position: relative;
+  }
+
+  .family-narrative {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .family-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .family-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .family-photo-box {
+    aspect-ratio: 1;
+    background: var(--aged);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .family-photo-box:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/9;
+  }
+
+  .family-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    filter: sepia(30%);
+  }
+
+  .photo-placeholder-block {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--aged), var(--fog));
+    opacity: 0.5;
+  }
+
+  .photo-placeholder-block span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--silt);
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  /* ── SOCIETAL ── */
+  #societal {
+    background: var(--aged);
+    position: relative;
+  }
+
+  .societal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .societal-card {
+    padding: 2.5rem;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .societal-card:hover { transform: translateY(-4px); }
+
+  .societal-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--river), var(--moss));
+  }
+
+  .societal-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.5rem;
+  }
+
+  .societal-icon svg { width: 100%; height: 100%; }
+
+  .societal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--river-deep);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .societal-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--silt);
+  }
+
+  /* ── FIELDWORK GALLERY ── */
+  #fieldwork {
+    background: var(--ink);
+    position: relative;
+  }
+
+  #fieldwork .section-heading { color: var(--cream); }
+  #fieldwork .section-intro { color: rgba(245, 240, 232, 0.5); }
+
+  .gallery-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(245, 240, 232, 0.1);
+  }
+
+  .gallery-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    background: transparent;
+    border: none;
+    color: var(--fog);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.3s;
+  }
+
+  .gallery-tab.active, .gallery-tab:hover {
+    color: var(--river-light);
+    border-bottom-color: var(--river-light);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 4px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+    background: var(--river-deep);
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: 1 / 3;
+    aspect-ratio: 16/7;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    opacity: 0.5;
+    mix-blend-mode: luminosity;
+  }
+
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    opacity: 0.2;
+  }
+
+  .gallery-placeholder svg { width: 32px; height: 32px; fill: var(--river-light); }
+
+  .gallery-placeholder span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--river-light);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 61, 71, 0.9), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .gallery-overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  #contact {
+    background: var(--river-deep);
+    padding: 6rem 0 4rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-bottom: 5rem;
+  }
+
+  .contact-left .section-heading { color: var(--cream); }
+
+  .contact-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245, 240, 232, 0.5);
+    margin-top: 1.5rem;
+    max-width: 380px;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .contact-item-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(122, 179, 196, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-item-icon svg { width: 18px; height: 18px; fill: var(--river-light); }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--river-light);
+    margin-bottom: 0.2rem;
+    display: block;
+  }
+
+  .contact-item-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(122, 179, 196, 0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(245, 240, 232, 0.35);
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: rgba(245, 240, 232, 0.2);
+  }
+
+  /* ── RIVER ANIMATION SVG BACKGROUND ── */
+  .river-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── WATERMARK ── */
+  .section-watermark {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(61, 107, 122, 0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--river-deep); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; z-index: 200; }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.2rem; color: var(--cream); }
+    .hamburger { display: flex; z-index: 300; }
+
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 60vh; padding: 8rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; min-height: 40vh; }
+    .hero-name { font-size: 3rem; }
+
+    .story-band .container { grid-template-columns: 1fr; gap: 2rem; }
+    .story-stat { text-align: left; border-right: none; border-bottom: 1px solid rgba(122, 179, 196, 0.2); padding-right: 0; padding-bottom: 2rem; }
+
+    .intro-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .intro-sidebar { position: static; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .associations-grid { grid-template-columns: 1fr 1fr; }
+    .family-narrative { grid-template-columns: 1fr; gap: 3rem; }
+    .societal-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: 1 / -1; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .timeline { padding-left: 2rem; }
+    .timeline-item::before { left: -2rem; }
+  }
+
+  @media (max-width: 600px) {
+    .associations-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { aspect-ratio: 4/3; }
+    .pub-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .pub-year-tag { font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-monogram" href="#hero">PJD</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#associations">Associations</a></li>
+    <li><a href="#family">Family</a></li>
+    <li><a href="#societal">Society</a></li>
+    <li><a href="#fieldwork">Field Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-photo-placeholder">
+      <svg class="photo-placeholder-svg" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stylized river/terrain topographic lines -->
+        <path d="M0 400 Q150 350 300 400 Q450 450 600 400" stroke="rgba(122,179,196,0.3)" stroke-width="1" fill="none"/>
+        <path d="M0 420 Q150 370 300 420 Q450 470 600 420" stroke="rgba(122,179,196,0.25)" stroke-width="1" fill="none"/>
+        <path d="M0 440 Q150 390 300 440 Q450 490 600 440" stroke="rgba(122,179,196,0.2)" stroke-width="1" fill="none"/>
+        <path d="M0 380 Q150 330 300 380 Q450 430 600 380" stroke="rgba(122,179,196,0.25)" stroke-width="1" fill="none"/>
+        <path d="M0 360 Q150 310 300 360 Q450 410 600 360" stroke="rgba(122,179,196,0.2)" stroke-width="1" fill="none"/>
+        <path d="M0 460 Q100 500 200 460 Q350 380 450 460 Q550 530 600 460" stroke="rgba(122,179,196,0.15)" stroke-width="1" fill="none"/>
+        <path d="M0 480 Q100 520 200 480 Q350 400 450 480 Q550 550 600 480" stroke="rgba(122,179,196,0.12)" stroke-width="1" fill="none"/>
+        <!-- Contour circles representing watershed -->
+        <ellipse cx="300" cy="400" rx="280" ry="80" stroke="rgba(122,179,196,0.08)" stroke-width="1" fill="none"/>
+        <ellipse cx="300" cy="400" rx="220" ry="60" stroke="rgba(122,179,196,0.06)" stroke-width="1" fill="none"/>
+        <ellipse cx="300" cy="400" rx="160" ry="45" stroke="rgba(122,179,196,0.05)" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-left-content">
+      <p class="hero-eyebrow">Hydrologist · Climate Scientist · Conservationist</p>
+      <h1 class="hero-name">Dr. Partha<br><em>Jyoti Das</em></h1>
+      <p class="hero-tagline">A life spent reading rivers,<br>listening to glaciers,<br>and speaking for water.</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <span class="hero-quote-mark">"</span>
+    <blockquote class="hero-quote">
+      Rivers are not just water. They are the autobiography of the land, written in the language of time.
+    </blockquote>
+    <p class="hero-quote-attr">— Dr. Partha Jyoti Das</p>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- STORY BAND -->
+<div class="story-band">
+  <div class="container">
+    <div class="story-stat">
+      <span class="story-stat-number">30+</span>
+      <span class="story-stat-label">Years of Field Research</span>
+      <span class="story-stat-number" style="font-size:3rem; margin-top:1.5rem;">150+</span>
+      <span class="story-stat-label">Publications & Reports</span>
+      <span class="story-stat-number" style="font-size:3rem; margin-top:1.5rem;">8</span>
+      <span class="story-stat-label">Major River Basins Studied</span>
+    </div>
+    <p class="story-pullquote">
+      From the floodplains of the Brahmaputra to the melting glaciers of the Himalayas — 
+      a career built not in laboratories alone, but in the mud, the monsoon, and the mountains.
+    </p>
+  </div>
+</div>
+
+<!-- HOME / INTRO -->
+<section id="home" style="padding-top: 6rem;">
+  <div class="container">
+    <div class="chapter-marker">
+      <span class="chapter-number">01</span>
+      <div class="chapter-line"></div>
+      <span class="chapter-title">The Story</span>
+    </div>
+    <h2 class="section-heading reveal">The <em>man</em> behind<br>the science</h2>
+    <div class="intro-grid">
+      <div class="intro-text reveal reveal-delay-1">
+        <p>
+          There are scientists who study the world, and then there are those who <em>belong</em> to it. Dr. Partha Jyoti Das belongs to the rivers. Born and raised in Assam — a land shaped and reshaped by the Brahmaputra's whims — he grew up understanding water not as a subject but as a living presence, a force that gives and takes, that remembers and forgets.
+        </p>
+        <p>
+          His career spans over three decades of rigorous hydrological research, policy advocacy, and field work across Northeast India and the broader Hindu Kush Himalayan region. He has waded into floodwaters, camped beside glacial lakes, and sat in boardrooms translating the language of rivers into the grammar of governance.
+        </p>
+        <p>
+          But numbers and papers only tell part of the story. What drives Dr. Das is a conviction — that water is not merely a resource to be managed, but a commons to be protected; that the communities who live beside rivers are not merely affected populations but holders of irreplaceable knowledge; and that science, to be meaningful, must speak to power and to the people in equal measure.
+        </p>
+        <p>
+          This website is an attempt to share that story — his work, his words, his world.
+        </p>
+      </div>
+      <div class="intro-sidebar reveal reveal-delay-2">
+        <div class="sidebar-card">
+          <span class="sidebar-card-label">Current Position</span>
+          <div class="sidebar-card-value">Senior Fellow & Head, Water, Climate & Hazard Programme<br><br><em style="font-size:0.9rem; color: rgba(245,240,232,0.5);">Aaranyak, Guwahati</em></div>
+        </div>
+        <div class="sidebar-card">
+          <span class="sidebar-card-label">Region of Focus</span>
+          <div class="sidebar-card-value">Brahmaputra Basin<br>Hindu Kush Himalaya<br>Northeast India</div>
+        </div>
+        <div class="sidebar-card">
+          <span class="sidebar-card-label">Areas of Expertise</span>
+          <div class="sidebar-card-value">Hydrology · Glaciology<br>Climate Change Adaptation<br>Flood Risk & Disaster Management<br>Water Policy & Governance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="container" style="position:relative;">
+    <span class="section-watermark">Career</span>
+    <div class="chapter-marker">
+      <span class="chapter-number">02</span>
+      <div class="chapter-line"></div>
+      <span class="chapter-title">Professional Journey</span>
+    </div>
+    <h2 class="section-heading reveal">A <em>life's work</em><br>in the field</h2>
+    <p class="section-intro reveal reveal-delay-1">From student to scientist, from researcher to policy advocate — each chapter built on the one before, always anchored to water.</p>
+
+    <div class="timeline" style="margin-top: 4rem;">
+      <div class="timeline-item">
+        <span class="timeline-year">2005 — Present</span>
+        <div class="timeline-role">Senior Fellow & Programme Head</div>
+        <div class="timeline-org">Water, Climate & Hazard Programme, Aaranyak, Guwahati</div>
+        <p class="timeline-desc">Leading interdisciplinary research on climate change impacts on water resources, glacial lake outburst floods (GLOFs), river hydrology, and flood risk management across the Brahmaputra basin and Northeast India. Bridging field science with national and international policy advocacy.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">Earlier Positions</span>
+        <div class="timeline-role">Research Positions & Collaborations</div>
+        <div class="timeline-org">Regional & National Institutions</div>
+        <p class="timeline-desc">Contributing to foundational hydrological surveys and climate studies across river basins of Assam and the broader Himalayan region. Building collaborative networks with communities, government bodies, and international research partners. <em style="color: var(--fog); font-size: 0.85rem;">[Details to be updated]</em></p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">Academic Foundation</span>
+        <div class="timeline-role">Doctoral & Post-Graduate Studies</div>
+        <div class="timeline-org">University [Placeholder]</div>
+        <p class="timeline-desc">Doctoral research in Hydrology / Water Resources. Specialization in river basin hydrology, sediment dynamics, and the intersection of physical geography with environmental change. <em style="color: var(--fog); font-size: 0.85rem;">[Please update with specific institutions and years]</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container" style="position:relative;">
+    <div class="chapter-marker">
+      <span class="chapter-number">03</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, var(--silt), transparent);"></div>
+      <span class="chapter-title" style="color: var(--silt);">About</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-frame reveal">
+        <div class="about-placeholder-inner">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span>Portrait Placeholder</span>
+        </div>
+        <div class="about-img-caption">Dr. Partha Jyoti Das — Field Work, Brahmaputra Basin</div>
+      </div>
+      <div class="about-content reveal reveal-delay-1">
+        <h2 class="section-heading">The <em>scientist</em>,<br>the citizen</h2>
+        <p>
+          Dr. Partha Jyoti Das is one of India's foremost voices on the hydrology of the Himalayan river systems and the climate vulnerabilities facing Northeast India. His work is distinguished by its dual commitment: rigorous science that can withstand peer scrutiny, and accessible advocacy that can move communities and policymakers.
+        </p>
+        <p>
+          He holds deep expertise in the hydrology and ecohydrology of the Brahmaputra river system — a basin that sustains over 130 million people and remains one of the most geologically dynamic river systems on Earth. His research has covered glacier retreat, snowmelt hydrology, riverbank erosion, wetland hydrology, and the complex linkages between upstream land use and downstream flood regimes.
+        </p>
+        <p>
+          Beyond research, Dr. Das has been a dedicated teacher, mentor, and public communicator — believing that science divorced from society is ultimately incomplete.
+        </p>
+        <div class="about-credentials">
+          <div class="credential-item">
+            <div class="credential-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            </div>
+            <div class="credential-text">
+              <strong>Ph.D. [Hydrology / Water Resources]</strong>
+              <span>[University Name — Placeholder]</span>
+            </div>
+          </div>
+          <div class="credential-item">
+            <div class="credential-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.09 15.91 0 13.36 0c-1.31 0-2.48.52-3.36 1.36C9.12.52 7.95 0 6.64 0 4.09 0 2 2.09 2 4.64c0 .48.11.92.18 1.36H0l1 14h22l1-14h-4zM13.36 2c1.46 0 2.64 1.18 2.64 2.64 0 .7-.27 1.33-.72 1.8L12 9.67l-3.28-3.23A2.61 2.61 0 0 1 8 4.64C8 3.18 9.18 2 10.64 2c.72 0 1.36.3 1.82.77L12 3.32l.54-.55A2.6 2.6 0 0 1 13.36 2z"/></svg>
+            </div>
+            <div class="credential-text">
+              <strong>Awards & Recognitions</strong>
+              <span>[National / International recognitions — Placeholder]</span>
+            </div>
+          </div>
+          <div class="credential-item">
+            <div class="credential-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="credential-text">
+              <strong>Based in Guwahati, Assam</strong>
+              <span>Gateway to Northeast India & the Brahmaputra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container" style="position:relative;">
+    <span class="section-watermark">Research</span>
+    <div class="chapter-marker">
+      <span class="chapter-number">04</span>
+      <div class="chapter-line"></div>
+      <span class="chapter-title">Publications</span>
+    </div>
+    <h2 class="section-heading reveal">Words that <em>carry water</em></h2>
+    <p class="section-intro reveal reveal-delay-1">A selection of research contributions — journals, reports, and books that have shaped discourse on Himalayan hydrology and climate adaptation.</p>
+
+    <div class="pub-filter reveal reveal-delay-2">
+      <button class="active" onclick="filterPubs('all', this)">All</button>
+      <button onclick="filterPubs('journal', this)">Journal Articles</button>
+      <button onclick="filterPubs('report', this)">Reports</button>
+      <button onclick="filterPubs('book', this)">Books / Chapters</button>
+    </div>
+
+    <div class="publications-list">
+      <div class="pub-item" data-type="journal">
+        <span class="pub-year-tag">2023</span>
+        <div>
+          <div class="pub-title">Glacial Lake Outburst Flood Risk and Downstream Vulnerability in the Brahmaputra Basin: A Multi-Decadal Analysis</div>
+          <div class="pub-journal">Journal of Hydrology — Regional Studies [Placeholder Journal]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong>, Co-Author A, Co-Author B</div>
+        </div>
+        <span class="pub-type-badge journal">Journal</span>
+      </div>
+      <div class="pub-item" data-type="journal">
+        <span class="pub-year-tag">2021</span>
+        <div>
+          <div class="pub-title">Climate-Driven Hydrological Changes in Northeast India: Trends, Projections and Adaptation Pathways</div>
+          <div class="pub-journal">Regional Environmental Change [Placeholder Journal]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong>, Co-Author C</div>
+        </div>
+        <span class="pub-type-badge journal">Journal</span>
+      </div>
+      <div class="pub-item" data-type="report">
+        <span class="pub-year-tag">2020</span>
+        <div>
+          <div class="pub-title">State of Water Resources in Assam: A Comprehensive Assessment Report</div>
+          <div class="pub-journal">Aaranyak / Government of Assam [Placeholder Publisher]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong> (Lead Author)</div>
+        </div>
+        <span class="pub-type-badge report">Report</span>
+      </div>
+      <div class="pub-item" data-type="journal">
+        <span class="pub-year-tag">2018</span>
+        <div>
+          <div class="pub-title">Wetland Dynamics and Ecohydrology of the Brahmaputra Floodplain under Changing Climate</div>
+          <div class="pub-journal">Wetlands [Placeholder Journal]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong>, Co-Author D, Co-Author E</div>
+        </div>
+        <span class="pub-type-badge journal">Journal</span>
+      </div>
+      <div class="pub-item" data-type="book">
+        <span class="pub-year-tag">2017</span>
+        <div>
+          <div class="pub-title">Rivers of the Eastern Himalaya: Ecology, Hydrology and the Human Interface</div>
+          <div class="pub-journal">Chapter in: <em>Mountain Hydrology in the Asian Context</em> [Placeholder Publisher]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong></div>
+        </div>
+        <span class="pub-type-badge book">Book Chapter</span>
+      </div>
+      <div class="pub-item" data-type="report">
+        <span class="pub-year-tag">2015</span>
+        <div>
+          <div class="pub-title">Floods, Sediment and People: Understanding the Brahmaputra's Dynamics</div>
+          <div class="pub-journal">ICIMOD / Aaranyak Technical Report [Placeholder]</div>
+          <div class="pub-authors"><strong>Das, P.J.</strong>, Co-Author F</div>
+        </div>
+        <span class="pub-type-badge report">Report</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSOCIATIONS -->
+<section id="associations">
+  <div class="container" style="position:relative;">
+    <div class="chapter-marker">
+      <span class="chapter-number">05</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, rgba(122,179,196,0.4), transparent);"></div>
+      <span class="chapter-title" style="color: rgba(122,179,196,0.7);">Associations</span>
+    </div>
+    <h2 class="section-heading reveal">Scientific <em>community</em><br>& fellowship</h2>
+    <p class="section-intro reveal reveal-delay-1">Memberships, partnerships, and collaborative networks that extend the reach and impact of the work.</p>
+
+    <div class="associations-grid">
+      <div class="assoc-card reveal">
+        <div class="assoc-acronym">ICIMOD</div>
+        <div class="assoc-name">International Centre for Integrated Mountain Development</div>
+        <div class="assoc-role">Research Partner / Collaborator</div>
+      </div>
+      <div class="assoc-card reveal reveal-delay-1">
+        <div class="assoc-acronym">WWF</div>
+        <div class="assoc-name">WWF India — Freshwater Programme</div>
+        <div class="assoc-role">Technical Advisor [Placeholder]</div>
+      </div>
+      <div class="assoc-card reveal reveal-delay-2">
+        <div class="assoc-acronym">IAH</div>
+        <div class="assoc-name">International Association of Hydrogeologists</div>
+        <div class="assoc-role">Member [Placeholder]</div>
+      </div>
+      <div class="assoc-card reveal reveal-delay-3">
+        <div class="assoc-acronym">IAHR</div>
+        <div class="assoc-name">International Association for Hydro-Environment Engineering and Research</div>
+        <div class="assoc-role">Member [Placeholder]</div>
+      </div>
+      <div class="assoc-card reveal">
+        <div class="assoc-acronym">GoA</div>
+        <div class="assoc-name">Government of Assam — Advisory Committees</div>
+        <div class="assoc-role">Expert Member / Technical Consultant</div>
+      </div>
+      <div class="assoc-card reveal reveal-delay-1">
+        <div class="assoc-acronym">+</div>
+        <div class="assoc-name">Additional Memberships & Affiliations</div>
+        <div class="assoc-role">[Placeholder — to be updated]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section id="family">
+  <div class="container" style="position:relative;">
+    <span class="section-watermark" style="color: rgba(139,111,94,0.05);">Family</span>
+    <div class="chapter-marker">
+      <span class="chapter-number">06</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, var(--silt), transparent); opacity: 0.3;"></div>
+      <span class="chapter-title" style="color: var(--silt);">Family & Friends</span>
+    </div>
+    <h2 class="section-heading reveal">Roots <em>and</em><br>belonging</h2>
+    <div class="family-narrative">
+      <div class="family-text reveal reveal-delay-1">
+        <p>
+          Behind every field expedition, every late-night manuscript, every conference paper — there is a home. For Dr. Das, the anchors of a demanding scientific life have always been the people who make returning worth it.
+        </p>
+        <p>
+          Raised in Assam, he carries the warmth of the Assamese landscape in his character — the generosity, the groundedness, the quiet pride in a land that is both fragile and fierce. His family has not merely supported his work; they have been its silent partners, the ones who understand why a phone call gets interrupted by a river measurement, why a family trip becomes a field observation.
+        </p>
+        <p>
+          His circle of friends and colleagues has become, over decades, a community — of fellow scientists, of river communities, of students who went on to become researchers themselves. He believes, deeply, that the life of the mind is not solitary but social, and that science is ultimately a human conversation.
+        </p>
+        <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--river); opacity: 0.85;">
+          [Personal family narrative to be added by Dr. Das]
+        </p>
+      </div>
+      <div class="family-photos reveal reveal-delay-2">
+        <div class="family-photo-box">
+          <div class="photo-placeholder-block"><span>Family Photo<br>Placeholder</span></div>
+        </div>
+        <div class="family-photo-box">
+          <div class="photo-placeholder-block"><span>Photo<br>Placeholder</span></div>
+        </div>
+        <div class="family-photo-box">
+          <div class="photo-placeholder-block"><span>Photo<br>Placeholder</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIETAL -->
+<section id="societal">
+  <div class="container" style="position:relative;">
+    <div class="chapter-marker">
+      <span class="chapter-number">07</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, var(--silt), transparent); opacity: 0.3;"></div>
+      <span class="chapter-title" style="color: var(--silt);">Societal Connections</span>
+    </div>
+    <h2 class="section-heading reveal">Science as <em>service</em></h2>
+    <p class="section-intro reveal reveal-delay-1">The river does not stop at the laboratory door. Dr. Das has consistently brought his expertise into the streets, villages, and policy halls where water decisions are made.</p>
+
+    <div class="societal-grid">
+      <div class="societal-card reveal">
+        <div class="societal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--river)" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="societal-title">Community Water Rights & Advocacy</div>
+        <p class="societal-desc">Working directly with river communities — fisherfolk, farmers, indigenous groups — to document traditional water knowledge and advocate for their rights in formal policy processes. Believing that local knowledge is data too.</p>
+      </div>
+      <div class="societal-card reveal reveal-delay-1">
+        <div class="societal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--moss)" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="societal-title">Climate Policy & Government Advisory</div>
+        <p class="societal-desc">Serving as technical expert and advisor to state and national government bodies on flood management, watershed conservation, and climate adaptation planning. Translating peer-reviewed science into actionable policy language.</p>
+      </div>
+      <div class="societal-card reveal reveal-delay-2">
+        <div class="societal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--ochre)" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="societal-title">Education & Public Communication</div>
+        <p class="societal-desc">Teaching, mentoring young researchers, writing for popular audiences, and giving public talks that make complex hydrology accessible to students, journalists, and curious citizens. Science is only powerful if it is understood.</p>
+      </div>
+      <div class="societal-card reveal reveal-delay-3">
+        <div class="societal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--river)" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="societal-title">International Collaboration & Diplomacy</div>
+        <p class="societal-desc">Engaging in transboundary water resource dialogues, particularly on shared Himalayan river systems with Bangladesh, Bhutan, and China. Building scientific bridges where political ones are difficult to cross.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELDWORK -->
+<section id="fieldwork">
+  <div class="container" style="position:relative;">
+    <div class="chapter-marker">
+      <span class="chapter-number">08</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, rgba(122,179,196,0.3), transparent);"></div>
+      <span class="chapter-title" style="color: rgba(122,179,196,0.6);">Field Work</span>
+    </div>
+    <h2 class="section-heading reveal">In the <em>field</em></h2>
+    <p class="section-intro reveal reveal-delay-1">Science lives where the boots meet the ground. A visual archive of expeditions, seminars, field surveys, and the moments between data points.</p>
+
+    <div class="gallery-tabs">
+      <button class="gallery-tab active">Gallery</button>
+      <button class="gallery-tab">Seminars & Events</button>
+      <button class="gallery-tab">Field Expeditions</button>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Hero Field Photo<br>Brahmaputra / Glacier</span>
+        </div>
+        <div class="gallery-overlay">
+          <p class="gallery-overlay-text">Brahmaputra basin survey,<br>Assam — Monsoon field work</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Field Photo</span>
+        </div>
+        <div class="gallery-overlay"><p class="gallery-overlay-text">Glacial lake survey,<br>Eastern Himalaya</p></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Field Photo</span>
+        </div>
+        <div class="gallery-overlay"><p class="gallery-overlay-text">Seminar & Knowledge Exchange</p></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Field Photo</span>
+        </div>
+        <div class="gallery-overlay"><p class="gallery-overlay-text">River measurement &<br>data collection</p></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Field Photo</span>
+        </div>
+        <div class="gallery-overlay"><p class="gallery-overlay-text">Community engagement,<br>floodplain villages</p></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Event Photo</span>
+        </div>
+        <div class="gallery-overlay"><p class="gallery-overlay-text">International conference,<br>Water & Climate</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container" style="position:relative;">
+    <div class="chapter-marker">
+      <span class="chapter-number">09</span>
+      <div class="chapter-line" style="background: linear-gradient(to right, rgba(122,179,196,0.3), transparent);"></div>
+      <span class="chapter-title" style="color: rgba(122,179,196,0.5);">Connect</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 class="section-heading">Let's <em>talk</em><br>about water</h2>
+        <p class="contact-desc">For research collaborations, speaking invitations, media inquiries, or simply a conversation about rivers — Dr. Das welcomes contact from scientists, students, policymakers, and curious minds alike.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">Email</span>
+            <div class="contact-item-value">[email@placeholder.com]</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">Organisation</span>
+            <div class="contact-item-value">Aaranyak, Guwahati, Assam</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">LinkedIn / ResearchGate</span>
+            <div class="contact-item-value">[Profile Link — Placeholder]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-name">Dr. Partha Jyoti Das — Hydrologist</span>
+      <span class="footer-copy">© 2025 · All Rights Reserved · Guwahati, Assam, India</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Publication filter
+  function filterPubs(type, btn) {
+    document.querySelectorAll('.pub-filter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pub-item').forEach(item => {
+      item.style.display = (type === 'all' || item.dataset.type === type) ? 'grid' : 'none';
+    });
+  }
+
+  // Gallery tabs (visual only)
+  document.querySelectorAll('.gallery-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Smooth active nav highlighting
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--river)' : '';
+    });
+  });
+</script>
+</body>
+</html>
